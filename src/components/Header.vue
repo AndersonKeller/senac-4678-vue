@@ -1,16 +1,18 @@
 <script>
     export default{
-        name:"Header"
+        name:"Header",
+        props:["title","logged"],
+        mounted(){
+            console.log(this.title)
+        }
     }
 </script>
 <template>
     <header>
-
-            <nav>
-                <a href="">Home</a>
-                <a href="">Login</a>
-            </nav>
-            <button>Header</button>
+        <h2>{{ title }}</h2>
+        <button v-if="logged">Sair</button>
+        <button v-else>Fazer login</button>
+        <slot></slot>
     </header>
 </template>
 <style scoped>
